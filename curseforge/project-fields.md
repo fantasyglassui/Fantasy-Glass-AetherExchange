@@ -1,5 +1,7 @@
 # CurseForge project: what goes in each field
 
+The project was created on 31 December 2026 as **Fantasy Glass: AetherExchange**, project ID **1922868**, with distribution set to "Don't allow distribution to 3rd party". It stays hidden until a moderator approves it.
+
 Create the project at CurseForge > Create a project > World of Warcraft > Addons. Use these values.
 
 | Field | Value |
@@ -40,4 +42,4 @@ Suggested caption for each: "Illustration with example players and items."
 ## After approval
 
 1. Put the project address in `site/links.js` (`CURSEFORGE_URL`). Every download button on the website switches to CurseForge.
-2. For automatic uploads on each tag, add the repository secret `CF_API_TOKEN` and the variables `CF_PROJECT_ID` and `CF_GAME_VERSION_ID`. That workflow step has not been exercised yet; check its first run.
+2. For automatic uploads on each tag, add the repository secret `CF_API_TOKEN` and the variables `CF_PROJECT_ID` (1922868) and `CF_GAME_VERSION_ID`. That workflow step has not been exercised yet; check its first run.
