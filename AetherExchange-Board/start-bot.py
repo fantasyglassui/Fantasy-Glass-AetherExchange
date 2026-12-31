@@ -31,14 +31,15 @@ def main():
         print("\n".join(problems))
         print("Fill these in .env beside start-bot.py (copy .env.example), or set them in the host environment. See BOT-SETUP.md.")
         return 2
-    try:
-        import discord  # noqa: F401
-    except ModuleNotFoundError:
-        print("discord.py is not installed. Run: python -m pip install -r requirements-bot.txt")
-        return 2
     sys.path.insert(0, str(HERE))
     os.chdir(HERE)
-    runpy.run_path(str(HERE / "Bot.py"), run_name="__main__")
+    try:
+        runpy.run_path(str(HERE / "Bot.py"), run_name="__main__")
+    except ModuleNotFoundError as missing:
+        if missing.name != "discord":
+            raise
+        print("discord.py is not installed. Run: python -m pip install -r requirements-bot.txt")
+        return 2
     return 0
 
 if __name__ == "__main__":

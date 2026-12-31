@@ -7,14 +7,14 @@ LAUNCHER = ROOT / "AetherExchange-Board" / "start-bot.py"
 KEYS = ("AEX_BOT_TOKEN", "AEX_GUILD_ID", "AEX_ROLE_ID", "AEX_BOARD_DB")
 STUB = 'import os\nprint("STUB BOT", os.environ["AEX_GUILD_ID"], os.environ["AEX_ROLE_ID"], len(os.environ["AEX_BOT_TOKEN"]))\n'
 
-def run(env_file=None, **env):
+def run(env_file=None, stub=STUB, **env):
     with tempfile.TemporaryDirectory() as d:
         shutil.copy(LAUNCHER, d)
-        pathlib.Path(d, "Bot.py").write_text(STUB)          # stand-in so no real connection is attempted
+        pathlib.Path(d, "Bot.py").write_text(stub)          # stand-in so no real connection is attempted
         if env_file is not None:
             pathlib.Path(d, ".env").write_bytes(env_file if isinstance(env_file, bytes) else env_file.encode())
         clean = {k: v for k, v in os.environ.items() if k not in KEYS}
-        r = subprocess.run([sys.executable, "-B", "start-bot.py"], cwd=d, env={**clean, **env}, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, "-S", "-B", "start-bot.py"], cwd=d, env={**clean, **env}, capture_output=True, text=True)
         return r.returncode, r.stdout + r.stderr
 
 def main():
@@ -33,6 +33,8 @@ def main():
     expect("settings file is used", run('# comment\nAEX_BOT_TOKEN="t0ken-value"\nAEX_GUILD_ID = 1234\nAEX_ROLE_ID=99\n'), 0, "STUB BOT 1234 99 11", absent=("t0ken-value",))
     expect("environment beats the file", run("AEX_BOT_TOKEN=x\nAEX_GUILD_ID=1\nAEX_ROLE_ID=2\n", AEX_GUILD_ID="777"), 0, "STUB BOT 777 2 1")
     expect("file saved by Notepad with a byte order mark", run(b"\xef\xbb\xbfAEX_BOT_TOKEN=x\r\nAEX_GUILD_ID=1\r\nAEX_ROLE_ID=2\r\n"), 0, "STUB BOT 1 2 1")
+    expect("discord.py not installed", run("AEX_BOT_TOKEN=x\nAEX_GUILD_ID=1\nAEX_ROLE_ID=2\n", stub="import discord\n"), 2,
+           "discord.py is not installed", absent=("Traceback",))
     example = (ROOT / "AetherExchange-Board" / ".env.example")
     if not example.is_file():
         problems.append("missing: .env.example")
