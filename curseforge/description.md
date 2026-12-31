@@ -1,4 +1,4 @@
-![AetherExchange](https://exchange.fantasyglassui.com/img/og.png)
+![AetherExchange: a live market between players](https://raw.githubusercontent.com/fantasyglassui/Fantasy-Glass-AetherExchange/main/curseforge/banner.png)
 
 # AetherExchange
 

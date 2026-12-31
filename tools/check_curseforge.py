@@ -36,7 +36,7 @@ def main():
     if desc and len(desc) < 1500: problems.append("description.md: too short to be the full listing")
     for url in re.findall(r"\]\((https?://[^)\s]+)\)", desc):
         if "exchange.fantasyglassui.com" not in url and "github.com/fantasyglassui/Fantasy-Glass-AetherExchange" not in url \
-           and "discord.gg/qeSMwQWyPR" not in url and "fantasyglassui.com" not in url and "curseforge.com" not in url:
+           and "raw.githubusercontent.com/fantasyglassui/Fantasy-Glass-AetherExchange/" not in url and "discord.gg/qeSMwQWyPR" not in url and "fantasyglassui.com" not in url and "curseforge.com" not in url:
             problems.append(f"description.md: unexpected link {url}")
     art = (ROOT / "tools" / "make_curseforge_art.py").read_text(encoding="utf-8")
     banner = art[art.index('"curseforge/banner.png"'):art.index('"curseforge/feature-1.png"')]

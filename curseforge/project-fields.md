@@ -4,7 +4,7 @@ Create the project at CurseForge > Create a project > World of Warcraft > Addons
 
 | Field | Value |
 | --- | --- |
-| Name | AetherExchange |
+| Name | Fantasy Glass: AetherExchange (as the other Fantasy Glass projects are named) |
 | Summary | the one line in `summary.txt` |
 | Description | paste `description.md` (choose Markdown) |
 | Logo / avatar | `logo.png` (512 × 512) |
