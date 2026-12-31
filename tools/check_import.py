@@ -5,12 +5,17 @@ import hashlib, pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FOLDERS = ("AetherExchange/", "AetherExchange-Board/", "AetherExchange-Discord/", "AetherExchange-QA/")
 NOT_TRACKED = (".exe", ".sqlite3", ".env")
+# Files deliberately changed since the 7.0.0 package, each with its reason. Everything else must be identical.
+CHANGED_ON_PURPOSE = {
+    "AetherExchange-Board/Bot.py": "role gate read no roles without gateway intents (tools/check_bot_roles.py)",
+    "AetherExchange-Board/SHA256.txt": "lists Bot.py's new checksum",
+}
 
 def main(package):
     problems, checked = [], 0
     for line in (pathlib.Path(package) / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
         digest, _, rel = line.partition("  ")
-        if not rel.startswith(FOLDERS) or rel.endswith(".exe"):
+        if not rel.startswith(FOLDERS) or rel.endswith(".exe") or rel in CHANGED_ON_PURPOSE:
             continue
         path = ROOT / rel
         if not path.is_file():
@@ -23,8 +28,8 @@ def main(package):
     for name in ("README.md", "CHANGELOG.md", "LICENSE", ".gitignore"):
         if not (ROOT / name).is_file():
             problems.append(f"missing: {name}")
-    if checked < 100:
-        problems.append(f"only {checked} package files matched; expected over 100")
+    if checked < 98:
+        problems.append(f"only {checked} package files matched; expected at least 98")
     print("\n".join(problems) if problems else f"OK ({checked} files identical)")
     return 1 if problems else 0
 

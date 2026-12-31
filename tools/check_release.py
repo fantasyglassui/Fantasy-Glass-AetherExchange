@@ -28,7 +28,7 @@ def run_checks(package):
         ref = pathlib.Path(package) / "Release ZIPs"
         for built, original, skip in (
             ("AetherExchange-7.0.0.zip", "AetherExchange-7.0.0.zip", ()),
-            ("AetherExchange-Board-7.0.0.zip", "AetherExchange-Board-7.0.0.zip", ("BOT-SETUP.md", ".env.example", "start-bot.py")),
+            ("AetherExchange-Board-7.0.0.zip", "AetherExchange-Board-7.0.0.zip", ("BOT-SETUP.md", ".env.example", "start-bot.py", "Bot.py")),
             ("AetherExchange-QA-7.0.0.zip", "AetherExchange-7.0.0-QA.zip", ()),
             ("AetherExchange-Discord-7.0.0-source.zip", "AetherExchange-Discord-7.0.0.zip", ()),
         ):
@@ -36,7 +36,7 @@ def run_checks(package):
             if not path.is_file():
                 problems.append(f"not built: {built}"); continue
             got = {k: v for k, v in members(path).items() if not k.endswith(skip)}
-            want = {k: v for k, v in members(ref / original).items() if not k.endswith((".exe", "SHA256.txt"))}
+            want = {k: v for k, v in members(ref / original).items() if not k.endswith((".exe", "SHA256.txt") + skip)}
             got = {k: v for k, v in got.items() if not k.endswith("SHA256.txt")}
             if got.keys() != want.keys():
                 problems.append(f"{built}: names differ: {sorted(got.keys() ^ want.keys())[:6]}")

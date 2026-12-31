@@ -2,6 +2,10 @@
 
 Each entry summarises that version's own guide. The first public release is 7.0.0.
 
+## Companion fix (2026-12-31)
+
+- **Discord lookup bot:** the role check now reads the member's roles from the request itself. Before, with the bot's empty gateway intents, it saw no roles and refused every member. Setting `AEX_ROLE_ID` to the server's own ID now allows every member. The add-on is unchanged.
+
 ## 7.0.0 (2026-12-31)
 
 - **My exchange** (`/aex desk`): pick Buyer, Merchant or Crafter to reorder Home and its shortcuts. New Accessibility options: larger scale, written item quality, motion and tooltip preferences.

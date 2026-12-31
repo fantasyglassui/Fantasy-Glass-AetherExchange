@@ -26,7 +26,7 @@ https://discord.com/oauth2/authorize?client_id=YOUR_APPLICATION_ID&scope=bot+app
 In Discord, turn on **User Settings > Advanced > Developer Mode**. Then:
 
 - Right-click your server's name and choose **Copy Server ID**.
-- In **Server Settings > Roles**, create or pick the role for board members, open its menu and choose **Copy Role ID**. Give that role only to people you have provisioned on the board.
+- In **Server Settings > Roles**, create or pick the role for board members, open its menu and choose **Copy Role ID**. Give that role only to people you have provisioned on the board. To let every member of the server use the command, use the server's own ID as the role ID: it is the ID of the built-in @everyone role.
 
 ## 4. Fill in the settings
 

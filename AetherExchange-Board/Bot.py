@@ -43,7 +43,10 @@ def build(guild_id,role_id):
     @client.tree.command(name="aex",description="Search AetherExchange board snapshots",guild=guild)
     @app_commands.choices(section=[app_commands.Choice(name=n,value=k) for n,k in [("Market","stock"),("Shops","shop"),("Price history by item ID","price")]])
     async def search(interaction:discord.Interaction,section:str,query:str):
-        if interaction.guild_id!=guild_id or not any(r.id==role_id for r in getattr(interaction.user,"roles",())):
+        # Role IDs come from the interaction itself: with no gateway intents the server's roles are never cached,
+        # so member.roles is empty. The server's own ID is its @everyone role.
+        held={getattr(r,"id",None) for r in getattr(interaction.user,"roles",())}|set(getattr(interaction.user,"_roles",()))
+        if interaction.guild_id!=guild_id or not (role_id==guild_id or role_id in held):
             await interaction.response.send_message("Board member role required.",ephemeral=True)
             return
         await interaction.response.defer(ephemeral=True)
