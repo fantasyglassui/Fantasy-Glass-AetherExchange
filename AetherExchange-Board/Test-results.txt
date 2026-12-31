@@ -1,0 +1,8 @@
+PASS  Real Lua export, identity, expiry, withheld credentials and cross-session browsing
+PASS  Only the two parties see receipts, seller must confirm, sold revision cannot reappear
+PASS  Dispute routing, removal, moderator resolution and account suspension
+PASS  Isolated snapshot extraction, catalogue, private watches and cash-only price history
+PASS  Board guild invites, explicit joining, assignment, organizer-only goals, overfill protection and removal
+PASS  An explicit zero-stock snapshot withdraws public lot records and the board rejects older replays
+PASS  Discord command registration tree, role restriction, market, storefront and price queries with private mocked replies
+PASS  Board client sign-in, item search and local file extraction from a real Lua snapshot with a mock request.

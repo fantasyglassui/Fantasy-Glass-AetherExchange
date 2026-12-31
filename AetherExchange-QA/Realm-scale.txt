@@ -1,0 +1,9 @@
+AetherExchange 7.0.0 | unpacked release | simulated shared roster, no real server
+Elapsed seconds, clients, average and minimum responding peers, remote inboxes with stock, cumulative messages, largest current queue.
+10	clients	88	avg	12.340909090909	min	0	inbox	0	history	2954	high	42
+30	clients	88	avg	64.829545454545	min	47	inbox	46	history	9994	high	23
+60	clients	88	avg	87	min	87	inbox	87	history	12707	high	9
+120	clients	88	avg	87	min	87	inbox	87	history	13069	high	1
+180	clients	88	avg	87	min	87	inbox	87	history	13506	high	1
+PASS   Shop and timed auction each reached all 87 other peers.
+PASS   One Realm listing received by 87 separate clients without a guild or group.

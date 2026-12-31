@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AetherExchange · Community board</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div><span class="mark">⇆</span><span class="brand">AetherExchange</span></div><span>7.0 &nbsp; / &nbsp; COMMUNITY BOARD</span></header>
+<section id="entry"><h1>Visit your realm market</h1><p>Enter the board key issued by your host. Keep your game password private.</p><form id="login"><input type="password" id="key" placeholder="Board access key" aria-label="Board key" autocomplete="off" required><button>Open board</button></form></section>
+<p id="notice" role="status"></p>
+<div id="work" hidden>
+<nav><strong id="who"></strong><button id="refresh">Refresh</button><button id="logout">Sign out</button></nav>
+<h1>Merchant listings</h1>
+<p>These are saved offers, up to 48 hours old. Ask the seller for fresh terms in WoW. Both players must check the trade in game.</p>
+<details><summary>Publish my Realm stock</summary><p>In WoW, open /aex offline and enable export. List your stock and reload the UI. Select your character's AetherExchange.lua. Only the board snapshot shown here can be published.</p>
+<input type="file" id="file" accept=".lua" aria-label="Choose saved variables">
+<pre id="preview"></pre><button id="publish" disabled>Replace my board listings</button></details>
+<div class="row"><input type="search" id="search" placeholder="Search by item, variant or merchant" aria-label="Search listings"><small id="count"></small></div>
+<div class="tools">
+<details><summary>My storefront and offline catalogue</summary>
+<p>Visible to board members. Product prices are per lot. Catalogue entries stay visible for 30 days and do not guarantee availability.</p>
+<form data-cmd="shop"><input name="title" placeholder="Storefront name" maxlength="32" required><input name="description" placeholder="Description or opening hours" maxlength="120"><button>Save shop</button></form>
+<form data-cmd="product"><input name="key" placeholder="Exact item ID or variant" required><input name="label" placeholder="Product name" required><input name="qty" type="number" min="1" placeholder="Quantity" required><input name="fee" type="number" min="0" placeholder="Total copper" required><button>Save product</button></form>
+<div id="myshop"></div></details>
+<details><summary>My watchlist and price history</summary>
+<p>Cash-only asking prices. Enter an exact item key and a unit cap in copper. Zero watches all prices.</p>
+<form data-cmd="watch"><input name="key" placeholder="Item key" required><input name="cap" type="number" min="0" placeholder="Unit cap" required><button>Watch</button></form>
+<div id="watches"></div><div id="prices"></div></details>
+<details><summary>Guild supply desk</summary><p>Board-only membership and weekly targets. The organizer invites members and records progress.</p>
+<form data-cmd="guild" id="makeguild"><input name="title" placeholder="Guild name" required><button>Create guild</button></form>
+<div id="organizer" hidden><form data-cmd="invite"><input name="member" placeholder="Exact Character-Realm" required><button>Invite member</button></form>
+<form data-cmd="target"><input name="key" placeholder="Item key" required><input name="qty" type="number" min="1" placeholder="Goal" required><input name="assigned" placeholder="Assigned member (optional)"><button>Set weekly target</button></form></div>
+<div id="guild"></div></details></div>
+<h2>Storefronts</h2><div id="shops"></div>
+<h2>Realm stock</h2><div id="lots"></div><h2>Your trade records</h2><p>Record only finished trades. Both parties must confirm for a sale to count. Counts reflect community reports and carry no server verification.</p>
+<div id="records"></div></div>
+<footer>Fantasy Glass &nbsp; · &nbsp; AetherExchange &nbsp; · &nbsp; DustyMouse</footer>
+</main><script src="app.js"></script></body></html>

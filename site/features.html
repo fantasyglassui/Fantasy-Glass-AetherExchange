@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features · AetherExchange for WoW: Forever</title>
+<meta name="description" content="Every part of AetherExchange 7.0: buying, negotiating, selling, crafting orders, guild supply and the commands that open each one.">
+<link rel="canonical" href="https://exchange.fantasyglassui.com/features.html">
+<meta property="og:title" content="Features · AetherExchange for WoW: Forever">
+<meta property="og:description" content="Every part of AetherExchange 7.0: buying, negotiating, selling, crafting orders, guild supply and the commands that open each one.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exchange.fantasyglassui.com/features.html">
+<meta property="og:image" content="https://exchange.fantasyglassui.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C1120">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./" aria-label="AetherExchange home"><img src="logo.svg" alt="" width="32" height="32"><span>AetherExchange</span></a>
+    <nav aria-label="Main"><a href="features.html" aria-current="page">Features</a><a href="install.html">Install</a><a href="companions.html">Companions</a><a href="changelog.html">Changelog</a></nav>
+    <a class="btn btn-primary btn-sm" data-link="download" href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/releases/latest">Download</a>
+  </div>
+</header>
+<main id="top" class="wrap">
+
+<div class="page-head">
+  <span class="eyebrow">Features</span>
+  <h1>Everything in AetherExchange 7.0</h1>
+  <p class="lede">Grouped by what you are doing. Each part opens from the sidebar or with a short command. Simple mode shows four essentials per section; Advanced shows the rest.</p>
+</div>
+<div class="prose">
+
+<h2 id="buy">Buying</h2>
+<ul>
+  <li><strong>Browse</strong> filters as you type. Each lot shows its fee, the materials you would supply, your bag counts and what you are short of.</li>
+  <li><strong>Fair, deal or high.</strong> A lot is marked a deal at 10% or more under the reference price, and high at 10% or more over. The reference comes from your own estimates, then Auctionator if installed, then the seven-day median of asking prices.</li>
+  <li><strong>Shopping lists</strong> hold up to 32 items each. <strong>Find cheapest lots</strong> works out a mix of whole lots across sellers by lowest cost, fewest trades or fewest sellers.</li>
+  <li><strong>Cart</strong> gathers up to 32 lots, checks materials across all of them and looks for what is missing. Filling a cart reserves nothing.</li>
+  <li><strong>Picks</strong> ranks live lots from your lists, professions, favourites and past purchases. <strong>Craft or buy</strong> compares making a batch with buying the lot.</li>
+  <li><strong>Price trends</strong> chart the median per unit over 7 or 30 days, with a one-day forecast when there is enough to go on.</li>
+  <li><strong>Alerts</strong> tell you when a watched item meets your limit, on fee alone or on total cost.</li>
+</ul>
+<div class="table-scroll"><table class="cmds"><thead><tr><th scope="col">Type</th><th scope="col">To</th></tr></thead><tbody><tr><td><code>/aex picks</code></td><td>See lots chosen for you</td></tr><tr><td><code>/aex cart</code></td><td>Open your cart</td></tr><tr><td><code>/aex deals</code></td><td>Compare whole-lot savings</td></tr><tr><td><code>/aex bag</code></td><td>Check the item under your cursor and draft a listing</td></tr></tbody></table></div>
+
+<h2 id="deal">Making the deal</h2>
+<ul>
+  <li><strong>Negotiate</strong> a smaller or equal quantity, a total fee and exact materials, for up to three minutes and 16 proposals.</li>
+  <li><strong>Checkout</strong> reviews cash, materials and bag space for one lot, then reserves it. A hold lasts five minutes at most.</li>
+  <li><strong>Meeting point</strong> sends a named place and your status. A map position is optional, and the add-on does not read your location.</li>
+  <li><strong>Trade review</strong> compares the trade window with the agreed terms. Where it cannot read something, it gives you a checklist.</li>
+  <li><strong>Receipts</strong> keep the lot, revision and ticket reference, so both sides can reconcile later.</li>
+</ul>
+<div class="table-scroll"><table class="cmds"><thead><tr><th scope="col">Type</th><th scope="col">To</th></tr></thead><tbody><tr><td><code>/aex talks</code></td><td>Answer or follow a negotiation</td></tr><tr><td><code>/aex checkout</code></td><td>Walk through one reservation</td></tr></tbody></table></div>
+
+<h2 id="sell">Selling</h2>
+<ul>
+  <li><strong>List from your bags.</strong> Pick an item, set a quantity and fee, and add the materials you want the buyer to bring. With your profession open, a learned recipe can fill these in.</li>
+  <li><strong>Storefronts</strong> have a name, hours with a time zone and price tiers: a bulk threshold and a guild discount.</li>
+  <li><strong>Products</strong> save what you sell often, so relisting takes one step.</li>
+  <li><strong>Reverse auctions</strong> let a buyer ask for bids for 1, 3, 5 or 10 minutes; sellers bid a fee within budget.</li>
+  <li><strong>Customers and restock</strong> group your recent receipts by buyer and compare a week of sales with what is in your bags.</li>
+  <li><strong>Sales goals</strong> track daily targets and estimate next week's shortfall.</li>
+</ul>
+<div class="table-scroll"><table class="cmds"><thead><tr><th scope="col">Type</th><th scope="col">To</th></tr></thead><tbody><tr><td><code>/aex shop</code></td><td>Name and publish your storefront</td></tr><tr><td><code>/aex shops</code></td><td>Find a seller and favourite a store</td></tr><tr><td><code>/aex products</code></td><td>Manage saved products</td></tr><tr><td><code>/aex auction</code></td><td>Run or bid in a reverse auction</td></tr><tr><td><code>/aex goals</code></td><td>Set spending and sales targets</td></tr></tbody></table></div>
+
+<h2 id="craft">Crafting</h2>
+<ul>
+  <li><strong>Crafting orders.</strong> Buyers post what they want and a maximum fee; crafters quote, and the buyer reserves before anything is made.</li>
+  <li><strong>Craft advisor</strong> ranks what you can make from what you hold, then by estimated profit, with a breakdown of inputs and a suggested price.</li>
+  <li><strong>Projects</strong> group two to five outputs, so one crafter can quote the whole set.</li>
+  <li><strong>Supply chain</strong> plans batches across recipes, takes off what is in your bags and carries surplus forward.</li>
+</ul>
+<div class="table-scroll"><table class="cmds"><thead><tr><th scope="col">Type</th><th scope="col">To</th></tr></thead><tbody><tr><td><code>/aex projects</code></td><td>Coordinate a multi-item project</td></tr><tr><td><code>/aex match</code></td><td>Match stock and recipes to open orders</td></tr><tr><td><code>/aex track</code></td><td>Keep your orders on screen</td></tr></tbody></table></div>
+
+<h2 id="guild">Guilds and raids</h2>
+<ul>
+  <li><strong>Standing orders</strong> ask your realm or guild for items once, daily or weekly, with a cap per unit. A cap of zero asks for donations.</li>
+  <li><strong>Supply</strong> shows what is still needed. Suppliers offer part of it as a private lot, and the buyer links each fill.</li>
+  <li><strong>Raid template</strong> turns a saved shopping list of up to six items into a weekly guild plan, with lines you can assign to members.</li>
+  <li><strong>Raid consumables</strong> multiplies units per player by raid size and takes off what you hold.</li>
+</ul>
+<div class="table-scroll"><table class="cmds"><thead><tr><th scope="col">Type</th><th scope="col">To</th></tr></thead><tbody><tr><td><code>/aex orders</code></td><td>Create a standing request</td></tr><tr><td><code>/aex supply</code></td><td>See and fill what is needed</td></tr><tr><td><code>/aex raid</code></td><td>Build a weekly raid plan</td></tr></tbody></table></div>
+
+<h2 id="window">The window</h2>
+<ul>
+  <li><strong>My exchange</strong> asks whether you are mostly a Buyer, Merchant or Crafter, and puts that first.</li>
+  <li><strong>Accessibility:</strong> a larger display scale, item quality written out as well as coloured, and motion and tooltip preferences.</li>
+  <li><strong>Mini market</strong> floats a small view that hides in combat and while you trade.</li>
+  <li><strong>Fantasy Glass UI</strong> supplies the theme when installed. Without it, the built-in plum, gold and ice-blue glass is used.</li>
+</ul>
+<div class="table-scroll"><table class="cmds"><thead><tr><th scope="col">Type</th><th scope="col">To</th></tr></thead><tbody><tr><td><code>/aex</code></td><td>Open or close the window</td></tr><tr><td><code>/aex desk</code></td><td>Open My exchange</td></tr><tr><td><code>/aex guide</code></td><td>Change mode, density and confirmations</td></tr><tr><td><code>/aex mini</code></td><td>Float the mini market</td></tr><tr><td><code>/aex economy</code></td><td>See demand, prices and activity</td></tr><tr><td><code>/aex traffic</code></td><td>See connections and message load</td></tr><tr><td><code>/aex reset</code></td><td>Recentre the window and the minimap button</td></tr></tbody></table></div>
+
+<div class="note"><strong>What the numbers mean.</strong> Prices, trends, forecasts and totals come from what your own character has seen and recorded. They are estimates and player claims, not a record of every sale on the realm. Reach depends on who is online and running the add-on.</div>
+
+<h2 id="history">How it looked on the way here</h2>
+<p>These are captures from development. The 7.0 window has a sidebar and more sections than either shows.</p>
+<div class="two">
+  <figure><img src="img/window-2.0.0.webp" width="1200" height="868" loading="lazy" alt="The version 2.0.0 home view, with cards to browse listings, deal with a player and sell an item."><figcaption>Version 2.0.0, when it became a live marketplace.</figcaption></figure>
+  <figure><img src="img/window-1.1.0.webp" width="1200" height="868" loading="lazy" alt="The version 1.1.0 window in the built-in glass style."><figcaption>Version 1.1.0, the first build in the glass style.</figcaption></figure>
+</div>
+</div>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <p><strong>Fantasy Glass: AetherExchange</strong> · Made by <strong>DustyMouse</strong></p>
+      <p>Contact: <a href="mailto:email-forwarding@fantasyglassui.com">email-forwarding@fantasyglassui.com</a> · <a href="https://discord.gg/qeSMwQWyPR" target="_blank" rel="noopener">Discord</a> · <a href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange" target="_blank" rel="noopener">GitHub</a></p>
+      <p class="quiet">Not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
+    </div>
+    <nav aria-label="More">
+      <a href="https://fantasyglassui.com/">Fantasy Glass UI</a><a href="features.html">Features</a><a href="install.html">Install</a><a href="companions.html">Companions</a><a href="changelog.html">Changelog</a><a href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/issues/new/choose">Report a bug</a><a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="links.js"></script>
+</body>
+</html>

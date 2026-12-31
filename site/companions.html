@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Companions · AetherExchange for WoW: Forever</title>
+<meta name="description" content="The optional Discord sender, self-hosted community board and Discord lookup bot for AetherExchange: what each does and what it needs.">
+<link rel="canonical" href="https://exchange.fantasyglassui.com/companions.html">
+<meta property="og:title" content="Companions · AetherExchange for WoW: Forever">
+<meta property="og:description" content="The optional Discord sender, self-hosted community board and Discord lookup bot for AetherExchange: what each does and what it needs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exchange.fantasyglassui.com/companions.html">
+<meta property="og:image" content="https://exchange.fantasyglassui.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C1120">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./" aria-label="AetherExchange home"><img src="logo.svg" alt="" width="32" height="32"><span>AetherExchange</span></a>
+    <nav aria-label="Main"><a href="features.html">Features</a><a href="install.html">Install</a><a href="companions.html" aria-current="page">Companions</a><a href="changelog.html">Changelog</a></nav>
+    <a class="btn btn-primary btn-sm" data-link="download" href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/releases/latest">Download</a>
+  </div>
+</header>
+<main id="top" class="wrap">
+
+<div class="page-head">
+  <span class="eyebrow">Companions</span>
+  <h1>Three optional tools outside the game</h1>
+  <p class="lede">For people who run a guild or community. Each has its own setup, and none is needed to use the add-on. No export switch in the add-on posts anything by itself.</p>
+</div>
+
+<section id="sender" class="section" aria-labelledby="sender-h" style="padding-top:32px">
+  <div class="glass">
+    <span class="tag opt">Windows · optional</span>
+    <h2 id="sender-h">Discord sender</h2>
+    <p class="lede" style="margin:12px 0 20px">Posts a report to a Discord text channel through a webhook: one you have just read, or the ones you enabled, on a schedule.</p>
+    <div class="two">
+      <ul class="ticks">
+        <li>For a single post, you copy the report in game, paste it and read it first</li>
+        <li>Nine report types, from a public realm summary to guild supply progress</li>
+        <li>A schedule posts each newly saved report by itself after you preview and start it, from every minute for auctions to weekly</li>
+      </ul>
+      <ul class="ticks">
+        <li>One HTTPS post, mentions disabled, no retries</li>
+        <li>Stores no webhook, credentials or history</li>
+        <li>Unsigned app, with its C# source and offline tests to build it yourself</li>
+      </ul>
+    </div>
+    <p class="more-link"><a class="btn" href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/releases/latest">Get the sender</a> &nbsp; <a href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/tree/main/AetherExchange-Discord#readme">Read the sender guide</a></p>
+  </div>
+</section>
+
+<section id="board" class="section" aria-labelledby="board-h" style="padding-top:16px">
+  <div class="glass">
+    <span class="tag opt">Self-hosted · optional</span>
+    <h2 id="board-h">Community board</h2>
+    <p class="lede" style="margin:12px 0 20px">A small website someone in your group hosts, where members browse a merchant's saved realm stock while the merchant is offline.</p>
+    <div class="two">
+      <ul class="ticks">
+        <li>Merchants publish a snapshot of their own public lots, after a preview</li>
+        <li>Snapshots stay up to 48 hours; storefront catalogues for 30 days</li>
+        <li>Private watchlists and daily ranges of asking prices</li>
+      </ul>
+      <ul class="ticks">
+        <li>Board guilds with weekly supply goals</li>
+        <li>Members sign in with a key the host issues, never a game password</li>
+        <li>Python 3.11 or newer and one database file. Sharing it beyond your own computer needs a proper web server with HTTPS in front</li>
+      </ul>
+    </div>
+    <div class="note">The board cannot hold items, take payment, prove who owns a character or prove a trade happened. Always confirm terms with the seller in game. There is no public AetherExchange board: each community runs its own.</div>
+    <p class="more-link"><a class="btn" href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/releases/latest">Get the board</a> &nbsp; <a href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/tree/main/AetherExchange-Board#readme">Read the board guide</a></p>
+  </div>
+</section>
+
+<section id="bot" class="section" aria-labelledby="bot-h" style="padding-top:16px">
+  <div class="glass">
+    <span class="tag opt">Needs the board · optional</span>
+    <h2 id="bot-h">Discord lookup bot</h2>
+    <p class="lede" style="margin:12px 0 20px">Adds one command, <code>/aex</code>, to one Discord server. Members with a role you choose can search the board's market, shops and price history.</p>
+    <div class="two">
+      <ul class="ticks">
+        <li>Replies are visible only to the person who asked</li>
+        <li>Read-only: it never changes the board or posts on its own</li>
+        <li>Needs no message, member or presence access</li>
+      </ul>
+      <ul class="ticks">
+        <li>Runs beside the board and reads the same database</li>
+        <li>Settings live in one file on your host; the start script tells you what is missing</li>
+        <li>About ten minutes to set up</li>
+      </ul>
+    </div>
+    <p class="more-link"><a class="btn" href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/blob/main/AetherExchange-Board/BOT-SETUP.md">Set up the bot</a></p>
+  </div>
+</section>
+
+<section id="disputes" class="section" aria-labelledby="disputes-h">
+  <div class="prose">
+    <h2 id="disputes-h" style="margin-top:0">If a trade goes wrong</h2>
+    <p>AetherExchange cannot settle a dispute, refund anyone or act against a player. <strong>Report trade</strong> on a receipt prepares a summary with the item, quantity, fee and revision. The other player's name is left out unless you choose to include it. Send it privately to your community's moderators, not to a public channel.</p>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <p><strong>Fantasy Glass: AetherExchange</strong> · Made by <strong>DustyMouse</strong></p>
+      <p>Contact: <a href="mailto:email-forwarding@fantasyglassui.com">email-forwarding@fantasyglassui.com</a> · <a href="https://discord.gg/qeSMwQWyPR" target="_blank" rel="noopener">Discord</a> · <a href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange" target="_blank" rel="noopener">GitHub</a></p>
+      <p class="quiet">Not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
+    </div>
+    <nav aria-label="More">
+      <a href="https://fantasyglassui.com/">Fantasy Glass UI</a><a href="features.html">Features</a><a href="install.html">Install</a><a href="companions.html">Companions</a><a href="changelog.html">Changelog</a><a href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/issues/new/choose">Report a bug</a><a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="links.js"></script>
+</body>
+</html>

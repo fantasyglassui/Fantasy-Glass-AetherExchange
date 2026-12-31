@@ -1,0 +1,7 @@
+PASS  Invalid hosts, redirects, malformed URLs, secrets, mentions, unrelated content and excessive length blocked.
+PASS  One JSON POST, exact Unicode report, mentions disabled, confirmation requested, returned message ID checked.
+PASS  Unconfirmed, redirected, rejected, rate limited, interrupted and server-error responses never retry or leak the URL.
+PASS  Parsed an actual Lua 7.0 public export. Wrong type, stale, future and duplicate records rejected.
+PASS  All eight specialist categories isolated, stale or wrong-category reports rejected.
+PASS  Opt-in, recurring interval, duplicate suppression, shutdown and one simulated public-only POST.
+PASS  Offline rendering and initial empty fields with masked webhook.

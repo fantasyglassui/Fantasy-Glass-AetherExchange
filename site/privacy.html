@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · AetherExchange for WoW: Forever</title>
+<meta name="description" content="What the AetherExchange website, add-on and companion tools share and store. The site collects nothing; the add-on has no server.">
+<link rel="canonical" href="https://exchange.fantasyglassui.com/privacy.html">
+<meta property="og:title" content="Privacy · AetherExchange for WoW: Forever">
+<meta property="og:description" content="What the AetherExchange website, add-on and companion tools share and store. The site collects nothing; the add-on has no server.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exchange.fantasyglassui.com/privacy.html">
+<meta property="og:image" content="https://exchange.fantasyglassui.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C1120">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./" aria-label="AetherExchange home"><img src="logo.svg" alt="" width="32" height="32"><span>AetherExchange</span></a>
+    <nav aria-label="Main"><a href="features.html">Features</a><a href="install.html">Install</a><a href="companions.html">Companions</a><a href="changelog.html">Changelog</a></nav>
+    <a class="btn btn-primary btn-sm" data-link="download" href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/releases/latest">Download</a>
+  </div>
+</header>
+<main id="top" class="wrap">
+
+<div class="page-head">
+  <span class="eyebrow">Privacy</span>
+  <h1>What is shared, and with whom</h1>
+  <p class="lede">Short version: this website collects nothing. The add-on has no server; it shares what you list with other players inside the game, and it announces itself to them so the market can work.</p>
+</div>
+<div class="prose">
+<h2 id="site">This website</h2>
+<p>No accounts, no cookies, no analytics and no forms. It is a set of static pages served by GitHub Pages, which, like any web host, sees your IP address when you load a page. The font is loaded from Google Fonts, so your browser also makes a request to Google.</p>
+
+<h2 id="addon">The add-on</h2>
+<ul>
+  <li><strong>What you publish:</strong> the listings, orders, storefront details, proposals and trade status you choose to share, and an optional profile. They include your character name and realm. They travel as add-on messages through the game to other players who run AetherExchange, in the audience you picked.</li>
+  <li><strong>What happens by itself:</strong> realm discovery starts automatically when you log in, even with the window closed. AetherExchange joins a temporary channel named AetherXNet to find other players who run it. Your membership of that channel can be visible to others in it. The add-on never posts listings in channel chat. You can pause the market or turn Realm off in its settings.</li>
+  <li><strong>Who else could read it:</strong> add-on messages are structured data, not encrypted. Other compatible add-ons listening on the same channel may read the data. Only list what you are happy to share with the audience you chose.</li>
+  <li><strong>What does not:</strong> AetherExchange has no server and sends nothing to DustyMouse or anyone outside the game. It does not send ordinary chat, and it does not read your location. A meeting point is only what you type or choose to send.</li>
+  <li><strong>What is kept:</strong> your drafts, receipts, price observations and preferences, in the game's saved variables on your own computer. Delete those files to clear them.</li>
+</ul>
+
+<h2 id="companions">The companions</h2>
+<ul>
+  <li><strong>Discord sender:</strong> sends a report to the webhook you entered, and nothing else. A single post is the text you pasted and read. A schedule you start posts each newly saved report of the type you enabled, without asking again. It stores no webhook and keeps no log. For schedules it reads only the report you enabled from your saved variables.</li>
+  <li><strong>Community board:</strong> whoever hosts a board controls its database, which holds member names, published listings and trade records. Only publish to a board you trust. Your browser extracts the board snapshot locally; the full saved-variables file is not uploaded.</li>
+  <li><strong>Discord bot:</strong> reads the board's database on its host and answers the person who asked, privately. It stores nothing.</li>
+</ul>
+
+<h2 id="contact">Contact</h2>
+<p>Questions: <a href="mailto:email-forwarding@fantasyglassui.com">email-forwarding@fantasyglassui.com</a>. The source for all of the above is on <a href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange">GitHub</a>.</p>
+</div>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <p><strong>Fantasy Glass: AetherExchange</strong> · Made by <strong>DustyMouse</strong></p>
+      <p>Contact: <a href="mailto:email-forwarding@fantasyglassui.com">email-forwarding@fantasyglassui.com</a> · <a href="https://discord.gg/qeSMwQWyPR" target="_blank" rel="noopener">Discord</a> · <a href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange" target="_blank" rel="noopener">GitHub</a></p>
+      <p class="quiet">Not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
+    </div>
+    <nav aria-label="More">
+      <a href="https://fantasyglassui.com/">Fantasy Glass UI</a><a href="features.html">Features</a><a href="install.html">Install</a><a href="companions.html">Companions</a><a href="changelog.html">Changelog</a><a href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/issues/new/choose">Report a bug</a><a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="links.js"></script>
+</body>
+</html>

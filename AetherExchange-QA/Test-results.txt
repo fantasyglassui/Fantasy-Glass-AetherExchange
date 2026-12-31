@@ -1,0 +1,150 @@
+AetherExchange 7.0.0 | offline verification
+Lua 5.1 via lupa | source and unpacked ZIP produced identical results.
+Extended development crowd test reached 249 of 249 and 499 of 499 other clients. See Crowd-results.txt.
+160 simulated UI captures inspected for layout bounds. External delivery was mocked.
+Game frames, data and events are simulated. No live client pass is claimed.
+Fantasy Glass UI 16.2.1 | real MinimapButtons.lua SHA-256 C52E4F117A7683DD4B1ED600FC132F8036BF795DEDA068F9DF459B8D3B052A67
+Skin.lua SHA-256 EF94A3B8E114847C909EEB0FF4B2408C4CE830174F1ADB1A33343EFC39C3BC82
+ThemeCharacter.lua SHA-256 5A265EAFAF9562A7D959C7097B49B179B912CE7606A70F09C216072B3B9D5D5D
+123 main offline checks passed. The skin tests simulate the palette, settings and frame APIs.
+Both textures, Realm directory, terms and trade comparison are byte-identical to 6.0.0.
+Three first-use illustrations are packaged in a verified 512 x 128 BGRA atlas.
+Fantasy Glass launcher art verified as 128 x 128, BGRA, transparent corners. The developer kit retains its original round artwork.
+Release manifest covers all 50 Lua files. No QA scripts or fictional items in the release.
+Only Transport.lua sends add-on data. No ordinary chat, item movement, money or trade action APIs detected.
+83 multi-client test groups used isolated frames and simulated delivery. In-game delivery remains unverified.
+Seven extra local compatibility checks with 2.1.1, 3.0.0, 4.0.0, 4.0.1, 5.0.0 and 6.0.0 backups and installed Auctionator price functions.
+PASS  2.1.1 and 7.0.0 mixed Realm listing, request and hold in each direction after 320 seconds
+PASS  Installed Auctionator v1 price functions with an isolated database, variant lookup and missing data
+PASS  3.0.0 and 7.0.0 mixed Realm listing, request and hold in each direction after 320 seconds
+PASS  4.0.0 and 7.0.0 mixed Realm listing, request and hold in each direction after 320 seconds
+PASS  4.0.1 and 7.0.0 mixed Realm listing, request and hold in each direction after 320 seconds
+PASS  5.0.0 and 7.0.0 mixed Realm listing, request and hold in each direction after 320 seconds
+PASS  6.0.0 and 7.0.0 mixed Realm listing, request and hold in each direction after 320 seconds
+The shop, auction and stock lot each reached all 87 other clients in the unpacked ZIP test. See Realm-scale.txt.
+Release ZIP integrity, paths and all 54 file contents checked.
+
+PASS  Rim without host: one visible 32x32 button before login, full art, tooltip, drag, reload, slash recovery and reset
+PASS  Collector off: late Minimap, safe mode, failing style once and click fallback
+PASS  Actual collector before login: one tray icon, two clicks, no rim copy, no drag or layout/visibility changes
+PASS  Reset after a pre-collection hide restores the same tray button
+PASS  Actual collector after login: one tray icon, two clicks, no rim copy, no drag or layout/visibility changes
+PASS  01 buyer exact terms, no completion
+PASS  02 buyer split totals and original stacks
+PASS  03 buyer removed output clears prior match
+PASS  04 buyer same label, wrong ID, changed variant and hidden identity
+PASS  05 buyer extra copper both directions
+PASS  06 buyer partner replaced or missing
+PASS  07 buyer unreadable field, concurrent mismatch, stale data and excluded service slot
+PASS  08 buyer oversized split or finished stack
+PASS  extra buyer unsolicited item and empty offer
+PASS  01 seller exact terms, no completion
+PASS  02 seller split totals and original stacks
+PASS  03 seller removed output clears prior match
+PASS  04 seller same label, wrong ID, changed variant and hidden identity
+PASS  05 seller extra copper both directions
+PASS  06 seller partner replaced or missing
+PASS  07 seller unreadable field, concurrent mismatch, stale data and excluded service slot
+PASS  08 seller oversized split or finished stack
+PASS  extra seller unsolicited item and empty offer
+PASS  09 two buyers, one hold, stale listing, expiry and listing cap
+PASS  10 ambiguous close and reload preserve only a draft
+PASS  Stock change, self-report, income and history minimization
+PASS  X04 shortages, spare opal, marginal price and integer fees
+PASS  X07 strict wire record, duplicate, conflicting, counteroffer, withdrawal and expiry guards
+X08 complete: 23 groups, 0 automatic chat or trade actions.
+PASS  First-use choices, bag shortcut, Tab, guide round trip, quantities, manual deal and target name
+PASS  TOC, launcher, settings, bag picker, recipe, local stock, hold, seller review, close, restock and clear
+PASS  Listing search, automatic price order and clear filter
+PASS  Exact variants, Auctionator estimates, custom prices, buyer review, changed trade, secret count, no inferred success
+PASS  Private editor, counteroffer clears pin, separate handover, cancellation and manual-only review
+PASS  Isolated QA profile: visible match -> event clears immediately -> missing blade -> secret money -> expired terms
+PASS  Missing trade events force manual-only review and close without income
+PASS  Full interface exercise: zero automatic chat, inventory or trade actions
+PASS  Standalone controls with disabled or incompatible host
+PASS  Installed Skin.lua and ThemeCharacter.lua FANTASY main window, tabs, guide, edit boxes and trade panel
+PASS  Installed Skin.lua and ThemeCharacter.lua GLASS main window, tabs, guide, edit boxes and trade panel
+PASS  Installed Skin.lua and ThemeCharacter.lua CELESTIAL main window, tabs, guide, edit boxes and trade panel
+PASS  Isolated clients, private draft, recipe prefill, guild + party deduplication, two-part names and shortages
+PASS  Two buyers, one seller approval, private hold, rejection, automatic pins and identical countdowns
+PASS  Lease renewal, buyer release and stale listing suppression
+PASS  Direct target sharing, sender binding, wrong recipient, changed fee, secret values and unsupported channels
+PASS  Cancel, decline, new request and immediate withdrawal when bag stock changes
+PASS  Raid, throttling, reversed multipart listing, exact request and long hold delivery
+PASS  Withdrawal during native trade invalidates both reviews without inferring success
+PASS  Lost request receipt and lost hold recover without duplicate requests or false confirmations
+PASS  Dropped connection expires buyer and seller reservations automatically
+PASS  Late guild discovery, item cache retry, pause, resume and stale seller expiry
+PASS  Offline rejection, successful manual retry, five-minute cap and no persisted partner or active route
+PASS  Registration refused leaves local deals available. No automatic chat or transaction actions
+PASS  Quiet outside-window notification, cancelled request replay and conflicting revision suppression
+PASS  Recipe rescale, both native checklists, explicit completion, single seller income and restock
+PASS  Edited terms, out-of-order old withdrawal, stale replay and explicit delisting
+PASS  Realm default, split surnames, display index 9 vs slot 6, three unguilded players, other realm excluded
+PASS  Late login collects existing seller listings from the source without a guild or group
+PASS  Realm competition, synchronized terms, private acknowledgements and de-listing for bystanders
+PASS  Newer Realm prices replace older terms and stale updates cannot restore withdrawn stock
+PASS  Guild, direct and private scopes never leak into the Realm catalogue
+PASS  No phantom peers, dropped multipart recovery, unchanged listing suppression, offline expiry
+PASS  Character control, leave only an owned channel, rejoin and preserve a preexisting channel
+PASS  No available directory slot uses same-realm guild introductions with only private listing transfer
+PASS  Button-only roster fallback, wrong-channel exclusion and restored channel selection
+PASS  Restricted joining deferred, delayed roster, unrequested offers and unconfirmed senders ignored
+PASS  One-sided discovery with a missing roster count still reaches a later member and withdraws the listing
+PASS  Stale directory over 530 seconds, one failed probe, exact two-part name, both chat windows and unrelated messages
+PASS  Fresh hello from a returning player reconnects and fetches current Realm stock
+PASS  Localized numbered placeholder, punctuation, cross-realm names and a late manual error remain distinct
+PASS  Immediate offline return survives refresh and toggle, and an entirely silent entry gets only two probes
+PASS  Synchronous failure drops remaining parts, preserves the draft and delivers the next recipient's packet
+PASS  Offline buyer stops hold renewals, clears the review and never implies a completed sale
+PASS  Deferred system explanation stops Realm delivery after a generic send error
+PASS  Seven-tab Home, buyer post, duplicate safeguards, order discovery and combined shortages count bags once
+PASS  Order response requires finished goods, stays direct, reserves identical terms and closes the buyer post
+PASS  Order retries, late arrivals, cancellation and rejection of forged or delayed orders
+PASS  Opt-in seller profile, favourite item and seller alerts, no duplicate quotes, zoom and traffic controls
+PASS  Category, rarity, profession, fee and reagent filtering plus Auctionator savings, profit and unknowns
+PASS  Price revisions, profile withdrawal, privacy controls and stand-alone profit calculator
+PASS  Bulk selection and stock recheck, independent listings, expiry and explicit same-audience relist
+PASS  2.1 migration, UTC day roll, rolling week, lifetime beyond 100 outcomes and explicit clearing
+PASS  Twelve listings and five simultaneous orders, reverse delivery, pagination and disconnected seller expiry
+PASS  Lower fee-only price indicator, pause tracking, order TTL and market pause after expiration
+PASS  Learned recipes, competing quotes, price ceiling, retry after lost quote and confirmation, single pre-craft reservation
+PASS  Working state, floating deficits, live bags, direct finished stock, matching two-sided hold and local notes
+PASS  Personal receipts after explicit outcomes, cross-character totals, privacy opt-out and clearing
+PASS  Guild-only post, quote and withdrawal, no Realm data leak, reminder-only plan and guild change
+PASS  Drag input and rejection, private templates and restock crossings, catalogue publication, draft and withdrawal
+PASS  Auto-post opt-in, duplicate and trade guards, one interval reset, legacy learned scan and uncertain yields
+PASS  Fee alert threshold, launcher badge, money and bag readiness, material-inclusive ranking, unknown costs and resize
+PASS  Seven-day demand, fee-only change, median and cost floor, interactive graphs, margin trial and network counters
+PASS  Quiet idle links, late catalogue, independent leases and recovery after dropped withdrawal messages
+PASS  Mismatched order rejected, duplicate craft prevented, disconnect expires job and clears direct stock
+PASS  Discord bug report, removable diagnostics, selection, manual copy and link or mention filtering
+PASS  Realm snapshot uses live public quantities only, stays frozen until refresh and excludes direct and guild data
+PASS  Trade reports omit player by default, names opt in per report, sales recap is character-only and no report goes on the wire
+PASS  Whole-lot optimization across sellers, shared deficits, saved lists, recent searches, stale cart and profession filters
+PASS  Total-cost alert crossing, heatmap drilldown, sound controls and opt-in public-only snapshot export
+PASS  Guild audience, full-contract quote and acceptance, floating tracker, direct handover, two-sided receipt and project progress
+PASS  Costed sales and overhead, private trust, blocklist enforcement, unblock and personal history clearing
+PASS  Realm project sync, automatic matches in both directions, cross-profession chain, shared bags, fixed yields and cycle rejection
+PASS  Native try-on, both ring slots, stat deltas, unreadable gear, custom audio validation and moderator reason
+PASS  Cancellation counted once by each side and expired reservations recorded separately
+PASS  Receipts reject wrong player, role, terms and duplicate credit, recover loss, respect opt-out
+PASS  Setup, simple and advanced sidebar, pins, storefront publication and closing, saved price tiers and favourites
+PASS  Guild-only storefront and discounts, raid shortages, private project and separate merchant and guild exports
+PASS  Open auction broadcasts low fee, blocks early selection and late bids, accepts buyer choice and checks stock at handover
+PASS  Sealed bids omit competing fees, withdrawal and cancellation propagate, capability checks identify active peers
+PASS  All three shopping routes, estimated discounts, alert exports, live completion, mini market and stale-lot replacements
+PASS  Profit, bag shortfalls, daily median trends, profession demand, restock, returning customers, guild contributions and receipt references
+PASS  Interrupted reservation restores only a matching review reminder, never a hold or automatic request
+PASS  Offline board snapshot requires opt-in, excludes guild and other sellers, clears on disable and rejects stale storefronts
+PASS  Negotiated quantities, material changes, agreed private stock, matched reference and two ready signals
+PASS  Two independent suppliers, partial fulfillment, overfill and price caps, guild-only assignments and buyer-recorded progress
+PASS  Fantasy Glass navigation, drawer, accessibility, proposal rejection, changed listings and wrong partner safety
+PASS  Personal deals, trend data sufficiency, recipe comparison, budget, cart fill, checkout, optional waypoint and rechecked bag slot
+PASS  Catalogue persistence fields, bundled lots, expiry, loyalty, ranked sales, goals, achievements and merchant banners
+PASS  Guild raid templates, donations, private fulfillment, opt-in leaderboard and recurring cycle reset
+PASS  Compact Realm removal, unchanged exact revisions and full snapshot repair
+PASS  Five extra Discord exports are opt-in, audience-specific and clear independently
+PASS  Scanned profession names, replay and expiry rejection, rapid repricing warning, stale price reference exclusion
+PASS  Cancel preserves quantity, pause withdraws stale offers, saved orders reload privately without holds
+PASS  Empty public export clears old stock, and a new guild hello safely reopens a rejected route

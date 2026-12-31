@@ -1,0 +1,59 @@
+## Interface: 16001
+## Title: |cff85e8deAether|rExchange
+## Author: DustyMouse
+## Version: 7.0.0
+## Notes: Realm market, standing orders, guild supply, negotiation and guided trade review. /aex
+## IconTexture: Interface\AddOns\AetherExchange\Art\Exchange.tga
+## SavedVariables: AetherExchangeAccount
+## SavedVariablesPerCharacter: AetherExchangeDB, AetherExchangeDigest, AetherExchangeMerchantDigest, AetherExchangeGuildDigest, AetherExchangePriceDigest, AetherExchangeBoardDigest, AetherExchangeListingDigest, AetherExchangeStoreDigest, AetherExchangeAuctionDigest, AetherExchangeSupplyDigest, AetherExchangeWeeklyDigest
+
+Terms.lua
+Compare.lua
+Market.lua
+Client.lua
+Transport.lua
+Directory.lua
+Realm.lua
+Exchange.lua
+Commissions.lua
+Economy.lua
+Contracts.lua
+Crafting.lua
+Commerce.lua
+Ledger.lua
+Projects.lua
+Merchant.lua
+Intelligence.lua
+Glass.lua
+Window.lua
+Views.lua
+Find.lua
+Editor.lua
+Stock.lua
+Records.lua
+Trade.lua
+Live.lua
+Dashboard.lua
+Workshop.lua
+Insights.lua
+Enhancements.lua
+Workbench.lua
+Reports.lua
+Discord.lua
+Shopping.lua
+Community.lua
+ProjectViews.lua
+Insights5.lua
+Hub.lua
+Shops.lua
+Trading6.lua
+Analysis6.lua
+Exports.lua
+Accord.lua
+Supplies7.lua
+Advisor7.lua
+Checkout7.lua
+Quartermaster.lua
+Workspace7.lua
+Glass7.lua
+Launcher.lua

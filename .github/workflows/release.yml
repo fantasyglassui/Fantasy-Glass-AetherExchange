@@ -1,0 +1,81 @@
+name: Release
+# Push a tag such as v7.0.0 to build the archives and publish a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  archives:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Release notes must exist for this version
+        run: test -f "curseforge/changelog-${GITHUB_REF_NAME#v}.md"
+      - name: Run the repository checks that need no package
+        run: python3 -I tools/check_bot_start.py && python3 -I tools/check_site.py && python3 -I tools/check_curseforge.py
+      - name: Build archives (fails if the tag and the toc disagree)
+        run: python3 tools/build_release.py --version "${GITHUB_REF_NAME}" --out dist/
+      - name: Checksums
+        run: cd dist && sha256sum *.zip > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: archives, path: dist/}
+
+  sender:
+    # The Windows sender is built here from source instead of being stored in the repository.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run the offline checks
+        shell: pwsh
+        working-directory: AetherExchange-Discord
+        run: |
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          $options = @('/nologo','/optimize+','/warnaserror','/r:System.Net.Http.dll','/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Web.Extensions.dll','/resource:AetherExchange-Icon.png,Exchange.png')
+          & $csc @options /target:winexe /out:AetherExchange-Discord.exe DiscordSender.cs Scheduler.cs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $csc @options /target:exe /main:Checks /out:SenderChecks.exe DiscordSender.cs Scheduler.cs SenderChecks.cs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & .\SenderChecks.exe
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $v = "${env:GITHUB_REF_NAME}".TrimStart('v')
+          New-Item -ItemType Directory pack\AetherExchange-Discord | Out-Null
+          Copy-Item AetherExchange-Discord.exe, README.md, AetherExchange-Icon.png pack\AetherExchange-Discord\
+          Compress-Archive pack\AetherExchange-Discord "AetherExchange-Discord-$v.zip"
+          (Get-FileHash "AetherExchange-Discord-$v.zip" -Algorithm SHA256).Hash + "  AetherExchange-Discord-$v.zip" | Out-File SHA256-sender.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sender
+          path: |
+            AetherExchange-Discord/AetherExchange-Discord-*.zip
+            AetherExchange-Discord/SHA256-sender.txt
+
+  publish:
+    needs: [archives, sender]
+    runs-on: ubuntu-latest
+    env:
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: dist, merge-multiple: true}
+      - name: GitHub release
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "${GITHUB_REF_NAME}" dist/* --title "AetherExchange ${GITHUB_REF_NAME#v}" --notes-file "curseforge/changelog-${GITHUB_REF_NAME#v}.md"
+      - name: CurseForge upload (optional, not yet exercised)
+        # Runs only when the secret CF_API_TOKEN and the variables CF_PROJECT_ID and
+        # CF_GAME_VERSION_ID (the id CurseForge gives "WoW Forever") are set in the repository.
+        if: ${{ env.CF_API_TOKEN != '' && vars.CF_PROJECT_ID != '' && vars.CF_GAME_VERSION_ID != '' }}
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          python3 - "$v" > metadata.json <<'PY'
+          import json, pathlib, sys
+          v = sys.argv[1]
+          print(json.dumps({"changelog": pathlib.Path(f"curseforge/changelog-{v}.md").read_text(), "changelogType": "markdown",
+                            "displayName": f"AetherExchange {v}", "gameVersions": [int("${{ vars.CF_GAME_VERSION_ID }}")], "releaseType": "release"}))
+          PY
+          curl --fail-with-body -H "X-Api-Token: ${CF_API_TOKEN}" \
+            --form-string "metadata=$(cat metadata.json)" -F "file=@dist/AetherExchange-${v}.zip" \
+            "https://wow.curseforge.com/api/projects/${{ vars.CF_PROJECT_ID }}/upload-file"

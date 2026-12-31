@@ -1,0 +1,43 @@
+name: Bug report
+description: Something in AetherExchange, the sender, the board or the bot went wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste a Discord webhook, bot token, board key or your SavedVariables file. In game, **/aex report > Bug report** makes a safe summary you can paste here.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options: [Add-on, Discord sender, Community board, Discord bot, Website]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: AetherExchange version
+      placeholder: "7.0.0"
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: WoW Forever build
+      placeholder: "1.60.1.71619"
+  - type: textarea
+    id: what
+    attributes:
+      label: "What did you do, and what happened?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect?"
+  - type: checkboxes
+    id: fgui
+    attributes:
+      label: Fantasy Glass UI
+      options:
+        - label: I use Fantasy Glass UI alongside AetherExchange

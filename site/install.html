@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install · AetherExchange for WoW: Forever</title>
+<meta name="description" content="How to install, update and remove AetherExchange for World of Warcraft: Forever, and what to check if it does not show up.">
+<link rel="canonical" href="https://exchange.fantasyglassui.com/install.html">
+<meta property="og:title" content="Install · AetherExchange for WoW: Forever">
+<meta property="og:description" content="How to install, update and remove AetherExchange for World of Warcraft: Forever, and what to check if it does not show up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exchange.fantasyglassui.com/install.html">
+<meta property="og:image" content="https://exchange.fantasyglassui.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C1120">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./" aria-label="AetherExchange home"><img src="logo.svg" alt="" width="32" height="32"><span>AetherExchange</span></a>
+    <nav aria-label="Main"><a href="features.html">Features</a><a href="install.html" aria-current="page">Install</a><a href="companions.html">Companions</a><a href="changelog.html">Changelog</a></nav>
+    <a class="btn btn-primary btn-sm" data-link="download" href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/releases/latest">Download</a>
+  </div>
+</header>
+<main id="top" class="wrap">
+
+<div class="page-head">
+  <span class="eyebrow">Install</span>
+  <h1>Install AetherExchange</h1>
+  <p class="lede">For World of Warcraft: Forever, Interface 16001. It takes about a minute.</p>
+</div>
+<div class="prose">
+<h2 id="steps">Step by step</h2>
+<ol>
+  <li><strong>Download.</strong> <span data-when="pending">Get <code>AetherExchange-7.0.0.zip</code> from <a data-link="download" href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/releases/latest">the latest GitHub release</a>. It is waiting for CurseForge approval and will be installable from the CurseForge app after that.</span><span data-when="listed" hidden>Install it with the CurseForge app, or download the zip from <a data-link="download" href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/releases/latest">CurseForge</a>.</span></li>
+  <li><strong>Close the game.</strong></li>
+  <li><strong>Unzip into your add-ons folder.</strong> That is <code>World of Warcraft\_forever_\Interface\AddOns</code>. Afterwards, <code>AetherExchange.toc</code> should be at <code>AddOns\AetherExchange\AetherExchange.toc</code>.</li>
+  <li><strong>Start WoW: Forever</strong> and enable AetherExchange on the character select screen.</li>
+  <li><strong>Type <code>/aex desk</code></strong> and choose Buyer, Merchant or Crafter. <strong>Guided setup</strong> gives a short walkthrough.</li>
+</ol>
+
+<h2 id="update">Updating</h2>
+<p>Install only one version at a time: replace the old <code>AetherExchange</code> folder with the new one, then fully restart the game. Your drafts, receipts and preferences are kept in your saved variables and carry over. Live listings last only while you are online, so list again after you log in.</p>
+
+<h2 id="trouble">If something is not right</h2>
+<div class="faq">
+  <details class="q"><summary>It is not in my add-on list</summary><div>The folder is one level too deep or has the wrong name. Open <code>Interface\AddOns\AetherExchange</code>: you should see <code>AetherExchange.toc</code> directly inside, not another folder.</div></details>
+  <details class="q"><summary>It says "Out of date"</summary><div>You are on a client other than WoW: Forever, or on a newer build. AetherExchange 7.0.0 is made for Interface 16001.</div></details>
+  <details class="q"><summary>I cannot see the two arrows</summary><div>Type <code>/aex reset</code>. With Fantasy Glass UI, the icon is collected into its Add-ons tray and is not on the minimap rim.</div></details>
+  <details class="q"><summary>The market is empty</summary><div>Listings come from other players who run AetherExchange and are online. Open <strong>Preferences &gt; Connection</strong> to see who has answered. On a quiet realm, start with your guild.</div></details>
+  <details class="q"><summary>The other player cannot see my proposal</summary><div>Negotiation and checkout need version 7.0 on both sides. Older versions can still see and request stock.</div></details>
+</div>
+<p class="more-link">Still stuck? Ask in <a href="https://discord.gg/qeSMwQWyPR" target="_blank" rel="noopener">our Discord</a> or <a href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/issues/new/choose">report a bug</a>.</p>
+
+<h2 id="remove">Removing it</h2>
+<p>Delete the <code>AetherExchange</code> folder from <code>Interface\AddOns</code>. To clear its saved data as well, delete the <code>AetherExchange.lua</code> files under <code>_forever_\WTF\Account</code>.</p>
+</div>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <p><strong>Fantasy Glass: AetherExchange</strong> · Made by <strong>DustyMouse</strong></p>
+      <p>Contact: <a href="mailto:email-forwarding@fantasyglassui.com">email-forwarding@fantasyglassui.com</a> · <a href="https://discord.gg/qeSMwQWyPR" target="_blank" rel="noopener">Discord</a> · <a href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange" target="_blank" rel="noopener">GitHub</a></p>
+      <p class="quiet">Not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
+    </div>
+    <nav aria-label="More">
+      <a href="https://fantasyglassui.com/">Fantasy Glass UI</a><a href="features.html">Features</a><a href="install.html">Install</a><a href="companions.html">Companions</a><a href="changelog.html">Changelog</a><a href="https://github.com/fantasyglassui/Fantasy-Glass-AetherExchange/issues/new/choose">Report a bug</a><a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="links.js"></script>
+</body>
+</html>

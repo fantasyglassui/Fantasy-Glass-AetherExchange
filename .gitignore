@@ -1,0 +1,11 @@
+# Never commit secrets, local data or build output
+.env
+*.sqlite3
+*.sqlite3-*
+*.exe
+dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.superpowers/

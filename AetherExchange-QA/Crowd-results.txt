@@ -1,0 +1,32 @@
+Development run of the 7.0 discovery and delivery simulation. Columns are client count, elapsed simulated seconds, total directed links, minimum peers per client, listing recipients, largest queue and sends. One seller published at 150 and 300 seconds respectively. Subsequent compatibility marker and UI changes were checked separately.
+250	clients	30	seconds	links	12778	minimum	38	listing reached	0	queued	9	sent	19428
+250	clients	60	seconds	links	28370	minimum	99	listing reached	0	queued	7	sent	42804
+250	clients	90	seconds	links	43977	minimum	163	listing reached	0	queued	8	sent	66250
+250	clients	120	seconds	links	59551	minimum	229	listing reached	0	queued	8	sent	89581
+250	clients	150	seconds	links	62250	minimum	249	listing reached	0	queued	0	sent	93375
+250	clients	180	seconds	links	62250	minimum	249	listing reached	56	queued	10	sent	93611
+250	clients	210	seconds	links	62250	minimum	249	listing reached	116	queued	9	sent	93850
+250	clients	240	seconds	links	62250	minimum	249	listing reached	176	queued	10	sent	94089
+250	clients	270	seconds	links	62250	minimum	249	listing reached	236	queued	10	sent	94372
+250	clients	300	seconds	links	62250	minimum	249	listing reached	249	queued	0	sent	94475
+PASS   Complete directory coverage and one exact listing for all other clients.
+500	clients	30	seconds	links	23191	minimum	36	listing reached	0	queued	11	sent	35516
+500	clients	60	seconds	links	54546	minimum	94	listing reached	0	queued	10	sent	82477
+500	clients	90	seconds	links	85701	minimum	156	listing reached	0	queued	13	sent	129296
+500	clients	120	seconds	links	116882	minimum	218	listing reached	0	queued	13	sent	175969
+500	clients	150	seconds	links	148055	minimum	279	listing reached	0	queued	10	sent	222718
+500	clients	180	seconds	links	179395	minimum	346	listing reached	0	queued	10	sent	269718
+500	clients	210	seconds	links	210633	minimum	407	listing reached	0	queued	12	sent	316641
+500	clients	240	seconds	links	241709	minimum	471	listing reached	0	queued	11	sent	363238
+500	clients	270	seconds	links	249500	minimum	499	listing reached	0	queued	0	sent	374250
+500	clients	300	seconds	links	249500	minimum	499	listing reached	0	queued	0	sent	374250
+500	clients	330	seconds	links	249500	minimum	499	listing reached	56	queued	10	sent	374483
+500	clients	360	seconds	links	249500	minimum	499	listing reached	114	queued	11	sent	374724
+500	clients	390	seconds	links	249500	minimum	499	listing reached	175	queued	9	sent	374964
+500	clients	420	seconds	links	249500	minimum	499	listing reached	237	queued	10	sent	375236
+500	clients	450	seconds	links	249500	minimum	499	listing reached	296	queued	10	sent	375511
+500	clients	480	seconds	links	249500	minimum	499	listing reached	354	queued	9	sent	389958
+500	clients	510	seconds	links	249500	minimum	499	listing reached	415	queued	9	sent	421113
+500	clients	540	seconds	links	249500	minimum	499	listing reached	474	queued	9	sent	452555
+500	clients	570	seconds	links	249500	minimum	499	listing reached	499	queued	1	sent	483854
+PASS   Complete directory coverage and one exact listing for all other clients.
