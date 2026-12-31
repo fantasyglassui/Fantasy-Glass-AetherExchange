@@ -1,8 +1,16 @@
 name: Release
 # Push a tag such as v7.0.0 to build the archives and publish a GitHub release.
+# It can also be run by hand (Actions > Release > Run workflow) to rebuild the files of an existing release.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to build and attach, without the v (for example 7.0.0). Its release must already exist."
+        required: true
+env:
+  TAG: ${{ inputs.version && format('v{0}', inputs.version) || github.ref_name }}
 permissions:
   contents: write
 jobs:
@@ -13,11 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Release notes must exist for this version
-        run: test -f "curseforge/changelog-${GITHUB_REF_NAME#v}.md"
+        run: test -f "curseforge/changelog-${TAG#v}.md"
       - name: Run the repository checks that need no package
         run: python3 -I tools/check_bot_start.py && python3 -I tools/check_site.py && python3 -I tools/check_curseforge.py
       - name: Build archives (fails if the tag and the toc disagree)
-        run: python3 tools/build_release.py --version "${GITHUB_REF_NAME}" --out dist/
+        run: python3 tools/build_release.py --version "${TAG}" --out dist/
       - name: Checksums
         run: cd dist && sha256sum *.zip > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
@@ -40,7 +48,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           & .\SenderChecks.exe
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $v = "${env:GITHUB_REF_NAME}".TrimStart('v')
+          $v = "${env:TAG}".TrimStart('v')
           New-Item -ItemType Directory pack\AetherExchange-Discord | Out-Null
           Copy-Item AetherExchange-Discord.exe, README.md, AetherExchange-Icon.png pack\AetherExchange-Discord\
           Compress-Archive pack\AetherExchange-Discord "AetherExchange-Discord-$v.zip"
@@ -65,14 +73,14 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
         # Works whether the tag was pushed from git or the release was drafted on GitHub first, and on a re-run.
         run: |
-          gh release view "${GITHUB_REF_NAME}" > /dev/null 2>&1 || gh release create "${GITHUB_REF_NAME}" --title "AetherExchange ${GITHUB_REF_NAME#v}" --notes-file "curseforge/changelog-${GITHUB_REF_NAME#v}.md"
-          gh release upload "${GITHUB_REF_NAME}" dist/* --clobber
+          gh release view "${TAG}" > /dev/null 2>&1 || gh release create "${TAG}" --title "AetherExchange ${TAG#v}" --notes-file "curseforge/changelog-${TAG#v}.md"
+          gh release upload "${TAG}" dist/* --clobber
       - name: CurseForge upload (optional, not yet exercised)
         # Runs only when the secret CF_API_TOKEN and the variables CF_PROJECT_ID and
         # CF_GAME_VERSION_ID (the id CurseForge gives "WoW Forever") are set in the repository.
         if: ${{ env.CF_API_TOKEN != '' && vars.CF_PROJECT_ID != '' && vars.CF_GAME_VERSION_ID != '' }}
         run: |
-          v="${GITHUB_REF_NAME#v}"
+          v="${TAG#v}"
           python3 - "$v" > metadata.json <<'PY'
           import json, pathlib, sys
           v = sys.argv[1]
