@@ -28,7 +28,7 @@ def run_checks(package):
         ref = pathlib.Path(package) / "Release ZIPs"
         for built, original, skip in (
             ("AetherExchange-7.0.0.zip", "AetherExchange-7.0.0.zip", ()),
-            ("AetherExchange-Board-7.0.0.zip", "AetherExchange-Board-7.0.0.zip", ("BOT-SETUP.md", ".env.example", "start-bot.py", "Bot.py")),
+            ("AetherExchange-Board-7.0.0.zip", "AetherExchange-Board-7.0.0.zip", ("BOT-SETUP.md", ".env.example", "start-bot.py", "Bot.py", "setup-bot.cmd", "start-bot.cmd")),
             ("AetherExchange-QA-7.0.0.zip", "AetherExchange-7.0.0-QA.zip", ()),
             ("AetherExchange-Discord-7.0.0-source.zip", "AetherExchange-Discord-7.0.0.zip", ()),
         ):

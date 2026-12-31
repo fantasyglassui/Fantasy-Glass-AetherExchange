@@ -38,6 +38,8 @@ In this folder, copy `.env.example` to `.env` and fill in the three values. Leav
 
 Python 3.11 or newer.
 
+**On Windows**, double-click `setup-bot.cmd` once (it installs what the bot needs and opens `.env` in Notepad), then `start-bot.cmd` whenever you want the bot online. Or by hand:
+
 ```
 python -m venv .venv
 .venv\Scripts\activate          (Windows)      source .venv/bin/activate   (macOS, Linux)
