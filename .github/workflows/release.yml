@@ -63,7 +63,10 @@ jobs:
         with: {path: dist, merge-multiple: true}
       - name: GitHub release
         env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create "${GITHUB_REF_NAME}" dist/* --title "AetherExchange ${GITHUB_REF_NAME#v}" --notes-file "curseforge/changelog-${GITHUB_REF_NAME#v}.md"
+        # Works whether the tag was pushed from git or the release was drafted on GitHub first, and on a re-run.
+        run: |
+          gh release view "${GITHUB_REF_NAME}" > /dev/null 2>&1 || gh release create "${GITHUB_REF_NAME}" --title "AetherExchange ${GITHUB_REF_NAME#v}" --notes-file "curseforge/changelog-${GITHUB_REF_NAME#v}.md"
+          gh release upload "${GITHUB_REF_NAME}" dist/* --clobber
       - name: CurseForge upload (optional, not yet exercised)
         # Runs only when the secret CF_API_TOKEN and the variables CF_PROJECT_ID and
         # CF_GAME_VERSION_ID (the id CurseForge gives "WoW Forever") are set in the repository.
