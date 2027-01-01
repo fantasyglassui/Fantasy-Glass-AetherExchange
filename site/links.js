@@ -1,7 +1,7 @@
 /* One place for the download link.
    Until CurseForge approves the project, every download button goes to the GitHub release.
    When it is live, put the project address between the quotes and the buttons switch over. */
-const CURSEFORGE_URL = "";
+const CURSEFORGE_URL = "https://www.curseforge.com/wow/addons/fantasy-glass-aetherexchange";
 
 (function () {
   if (!CURSEFORGE_URL) return;
